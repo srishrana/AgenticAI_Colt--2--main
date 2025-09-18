@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Revenue Assurance AI - Analytics Hub</title>
+	<link rel="stylesheet" href="/static/styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<div class="brand">
+				<div class="brand-icon">📊</div>
+				<div class="brand-text">
+					<h1>Revenue Assurance AI</h1>
+					<p>Analytics Hub - Real-time Insights</p>
+				</div>
+			</div>
+			<nav class="header-nav">
+				<a href="/" class="nav-item">
+					<span class="nav-icon">💬</span>
+					<span class="nav-text">AI Assistant</span>
+				</a>
+				<a href="/dashboard" class="nav-item active">
+					<span class="nav-icon">📊</span>
+					<span class="nav-text">Analytics Hub</span>
+				</a>
+			</nav>
+			<div class="agent-status">
+				<span class="status-badge">🟢 Dashboard Active</span>
+				<small>Real-time Analytics</small>
+			</div>
+		</header>
+
+		<main class="dashboard-main">
+			<!-- Dashboard Controls -->
+			<div class="dashboard-controls">
+				<div class="time-selector">
+					<label for="time-range">📅 Time Range:</label>
+					<select id="time-range" class="select-input">
+						<option value="24h">Last 24 Hours</option>
+						<option value="7d" selected>Last 7 Days</option>
+						<option value="30d">Last 30 Days</option>
+						<option value="90d">Last 90 Days</option>
+					</select>
+				</div>
+				<div class="refresh-controls">
+					<button class="button secondary" onclick="window.location.reload()">🔄 Refresh</button>
+					<span id="last-updated">Loading...</span>
+				</div>
+			</div>
+
+			<!-- Metrics Overview -->
+			<section class="metrics-overview">
+				<h2>📊 Key Performance Indicators</h2>
+				<div class="kpi-grid">
+					<div class="kpi-card">
+						<div class="kpi-icon">💰</div>
+						<div class="kpi-content">
+							<div class="kpi-value" id="total-revenue">$0</div>
+							<div class="kpi-label">Total Revenue</div>
+							<div class="kpi-change positive" id="revenue-change">+0%</div>
+						</div>
+					</div>
+
+					<div class="kpi-card">
+						<div class="kpi-icon">🌐</div>
+						<div class="kpi-content">
+							<div class="kpi-value" id="network-health">0%</div>
+							<div class="kpi-label">Network Health</div>
+							<div class="kpi-change positive" id="network-change">+0%</div>
+						</div>
+					</div>
+
+					<div class="kpi-card">
+						<div class="kpi-icon">📞</div>
+						<div class="kpi-content">
+							<div class="kpi-value" id="total-cdrs">0</div>
+							<div class="kpi-label">Total CDRs</div>
+							<div class="kpi-change positive" id="cdr-change">+0%</div>
+						</div>
+					</div>
+
+					<div class="kpi-card">
+						<div class="kpi-icon">👥</div>
+						<div class="kpi-content">
+							<div class="kpi-value" id="active-users">0</div>
+							<div class="kpi-label">Active Users</div>
+							<div class="kpi-change positive" id="users-change">+0%</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Charts Section -->
+			<section class="charts-section">
+				<h2>📈 Analytics & Insights</h2>
+				<div class="charts-grid">
+					<div class="chart-card">
+						<div class="chart-header">
+							<h3>💰 Revenue Trends</h3>
+							<select class="select-input" id="revenue-period">
+								<option value="weekly" selected>Weekly</option>
+								<option value="monthly">Monthly</option>
+								<option value="quarterly">Quarterly</option>
+							</select>
+						</div>
+						<div class="chart-container">
+							<canvas id="revenue-chart"></canvas>
+						</div>
+					</div>
+
+					<div class="chart-card">
+						<div class="chart-header">
+							<h3>📊 CDR Volume Analysis</h3>
+							<select class="select-input" id="cdr-period">
+								<option value="daily">Daily</option>
+								<option value="weekly" selected>Weekly</option>
+								<option value="monthly">Monthly</option>
+							</select>
+						</div>
+						<div class="chart-container">
+							<canvas id="cdr-chart"></canvas>
+						</div>
+					</div>
+
+					<div class="chart-card">
+						<div class="chart-header">
+							<h3>🌐 Network Performance</h3>
+							<select class="select-input" id="network-period">
+								<option value="hourly">Hourly</option>
+								<option value="daily">Daily</option>
+								<option value="weekly" selected>Weekly</option>
+							</select>
+						</div>
+						<div class="chart-container">
+							<canvas id="network-chart"></canvas>
+						</div>
+					</div>
+
+					<div class="chart-card">
+						<div class="chart-header">
+							<h3>⚙️ Mediation Jobs Status</h3>
+							<select class="select-input" id="mediation-period">
+								<option value="daily">Daily</option>
+								<option value="weekly" selected>Weekly</option>
+								<option value="monthly">Monthly</option>
+							</select>
+						</div>
+						<div class="chart-container">
+							<canvas id="mediation-chart"></canvas>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="footer-content">
+				<p>&copy; 2025 Revenue Assurance AI. Advanced Telecom Analytics Platform.</p>
+			</div>
+		</footer>
+	</div>
+
+	<script src="/static/dashboard.js"></script>
+	<script>
+		// Initialize dashboard when page loads
+		document.addEventListener('DOMContentLoaded', function() {
+			console.log('Dashboard loading...');
+			
+			// Initialize dashboard manager
+			const dashboard = new DashboardManager();
+			
+			// Load all dashboard data
+			dashboard.loadAllData();
+			
+			// Set up period selectors
+			document.getElementById('revenue-period').addEventListener('change', (e) => {
+				dashboard.loadRevenueTrends(e.target.value);
+			});
+			
+			document.getElementById('cdr-period').addEventListener('change', (e) => {
+				dashboard.loadCDRVolume(e.target.value);
+			});
+			
+			document.getElementById('network-period').addEventListener('change', (e) => {
+				dashboard.loadNetworkPerformance(e.target.value);
+			});
+			
+			document.getElementById('mediation-period').addEventListener('change', (e) => {
+				dashboard.loadMediationJobs(e.target.value);
+			});
+			
+			// Auto-refresh every 30 seconds
+			setInterval(() => {
+				console.log('Auto-refreshing dashboard data...');
+				dashboard.loadKPIs();
+			}, 30000);
+		});
+	</script>
+</body>
+</html>

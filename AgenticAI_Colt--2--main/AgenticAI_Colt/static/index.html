@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Revenue Assurance AI - Telecom Revenue Leakage Detection</title>
+	<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<div class="brand">
+				<div class="brand-icon">🤖</div>
+				<div class="brand-text">
+					<h1>Revenue Assurance AI</h1>
+					<p>AI-Powered Revenue Leakage Detection</p>
+				</div>
+			</div>
+			<nav class="header-nav">
+				<a href="/" class="nav-item active">
+					<span class="nav-icon">💬</span>
+					<span class="nav-text">AI Assistant</span>
+				</a>
+				<a href="/dashboard" class="nav-item">
+					<span class="nav-icon">📊</span>
+					<span class="nav-text">Analytics Hub</span>
+				</a>
+			</nav>
+			<div class="agent-status">
+				<span class="status-badge">🟢 AI Active</span>
+				<small>Multi-Agent System</small>
+			</div>
+		</header>
+
+		<main class="main">
+			<div class="chat-container">
+				<div class="query-section">
+					<div class="input-group">
+						<label for="query">💬 Ask our AI about revenue assurance:</label>
+						<textarea id="query" placeholder="What revenue leakage issues do you see? Analyze customer billing patterns..." rows="3"></textarea>
+					</div>
+					
+					<div class="params">
+						<div class="param">
+							<label for="customer">Customer:</label>
+							<select id="customer">
+								<option value="">All Customers</option>
+							</select>
+						</div>
+						<div class="param">
+							<label for="month">Month:</label>
+							<input type="text" id="month" placeholder="2025-08">
+						</div>
+					</div>
+
+					<div class="actions">
+						<button id="run" class="btn-primary">🚀 Analyze</button>
+						<button id="download" class="btn-secondary">📥 Export</button>
+					</div>
+
+					<!-- Quick Questions under Query Input -->
+					<div class="examples">
+						<h4>💡 Quick Questions:</h4>
+						<div class="example-chips">
+							<span class="example-chip" data-query="What revenue leakage issues do you see?">💰 Revenue Leakage</span>
+							<span class="example-chip" data-query="Show me customers with billing less than $10000">💳 Low Billing</span>
+							<span class="example-chip" data-query="Customers with cost above $15000">💎 High Value</span>
+							<span class="example-chip" data-query="How is network performance?">🌐 Network Health</span>
+							<span class="example-chip" data-query="Which circuits are down or having issues?">⚠️ Circuit Issues</span>
+							<span class="example-chip" data-query="Give me a complete analysis of ORG001">🔍 Customer Analysis</span>
+							<span class="example-chip" data-query="Show unbilled services">🚨 Unbilled Services</span>
+							<span class="example-chip" data-query="SLA compliance report">📈 SLA Status</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="results-section">
+					<div class="report-meta">
+						<h3>📊 Analysis Report</h3>
+						<span class="timestamp" id="timestamp">Ready for analysis</span>
+					</div>
+					
+					<div class="report-container">
+						<div class="report" id="report-content">
+							<p class="placeholder">Welcome to Revenue Assurance AI! Ask any question about your telecom revenue, billing patterns, or network performance.</p>
+							<div class="agent-info">
+								<span class="version">🤖 Powered by Advanced AI</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- AI Capabilities in Footer -->
+		<footer class="footer">
+			<div class="capabilities-section">
+				<h4>🛠️ AI Capabilities:</h4>
+				<div class="tools-list">
+					<span class="tool-badge">🧠 FAISS Vector Search</span>
+					<span class="tool-badge">💰 Billing Analysis</span>
+					<span class="tool-badge">📊 Revenue Assurance</span>
+					<span class="tool-badge">🔍 Smart Insights</span>
+					<span class="tool-badge">📈 Pattern Detection</span>
+					<span class="tool-badge">⚠️ Risk Assessment</span>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Global Loader with Fade Background -->
+		<div class="global-loading" id="global-loading" style="display: none;">
+			<div class="loading-backdrop"></div>
+			<div class="loading-content">
+				<div class="loading-spinner"></div>
+				<p>🧠 AI analyzing revenue data...</p>
+			</div>
+		</div>
+	</div>
+
+	<script src="/static/app.js"></script>
+</body>
+</html>
